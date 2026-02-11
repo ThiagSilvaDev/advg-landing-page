@@ -1,17 +1,65 @@
 ---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Services from '../components/Services.astro';
+import CallToAction from '../components/CallToAction.astro';
+import Footer from '../components/Footer.astro';
+import FAQ from '../components/FAQ.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import AboutMe from '../components/AboutMe.astro';
 
+import { siteConfig, getWhatsappLink } from '../site.config';
+
+const whatsappLink = getWhatsappLink();
+
+// Structured Data for SEO
+const structuredData = {
+	"@context": "https://schema.org",
+	"@type": "LegalService",
+	"name": siteConfig.logoText,
+	"description": siteConfig.description,
+	"url": Astro.url.href,
+	"telephone": siteConfig.phone,
+	"email": siteConfig.email,
+	"address": {
+		"@type": "PostalAddress",
+		"addressLocality": "São Paulo",
+		"addressRegion": "SP",
+		"addressCountry": "BR"
+	},
+	"priceRange": "$$",
+	"openingHours": siteConfig.openingHours,
+	"areaServed": {
+		"@type": "Country",
+		"name": "Brasil"
+	},
+	"serviceType": ["Direito Previdenciário", "Aposentadoria", "BPC/LOAS", "Revisão de Benefícios"]
+};
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<BaseLayout title={siteConfig.title} description={siteConfig.description}>
+	<Fragment slot="head">
+		<script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+	</Fragment>
+
+	<Header logoText={siteConfig.logoText} />
+
+	<main id="main-content">
+		<Hero whatsappLink={whatsappLink} />
+		<Services />
+		<AboutMe name={siteConfig.logoText}/>
+		<FAQ />
+		<CallToAction whatsappLink={whatsappLink} />
+	</main>
+
+	<Footer
+		logoText={siteConfig.logoText}
+		phone={siteConfig.phone}
+		email={siteConfig.email}
+		address={siteConfig.address}
+	/>
+
+	<WhatsAppButton whatsappLink={whatsappLink} />
+</BaseLayout>
+

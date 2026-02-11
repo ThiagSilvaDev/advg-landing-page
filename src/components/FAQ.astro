@@ -1,0 +1,112 @@
+---
+interface FAQItem {
+	question: string;
+	answer: string;
+}
+
+interface Props {
+	faqs?: FAQItem[];
+}
+
+const defaultFaqs: FAQItem[] = [
+	{
+		question: "Quanto tempo demora para conseguir a aposentadoria?",
+		answer: "O tempo pode variar de acordo com cada caso. Processos administrativos no INSS costumam levar de 45 a 90 dias. Já processos judiciais podem levar de 1 a 3 anos, dependendo da complexidade. Fazemos o acompanhamento completo para agilizar ao máximo."
+	},
+	{
+		question: "Preciso ir presencialmente ao escritório?",
+		answer: "Não necessariamente. Oferecemos atendimento presencial, online por videochamada. Você escolhe a forma mais confortável para você."
+	},
+	{
+		question: "O que é o BPC/LOAS e quem tem direito?",
+		answer: "O BPC (Benefício de Prestação Continuada) é um benefício assistencial no valor de um salário mínimo para idosos acima de 65 anos ou pessoas com deficiência que comprovem baixa renda familiar. Não é necessário ter contribuído ao INSS."
+	},
+	{
+		question: "Como saber se tenho direito à revisão da aposentadoria?",
+		answer: "Muitas aposentadorias foram concedidas com erros de cálculo ou sem considerar todos os períodos trabalhados. Se você se aposentou e acha que o valor está baixo, podemos fazer uma análise gratuita para verificar se há direito à revisão."
+	},
+	{
+		question: "Quais documentos preciso para a consulta?",
+		answer: "Para a primeira consulta, traga seus documentos pessoais (RG e CPF), carteira de trabalho, carnês de contribuição (se tiver), carta de concessão do benefício (se já recebe) e qualquer documento relacionado ao seu histórico de trabalho."
+	},
+	{
+		question: "O que acontece se meu pedido for negado pelo INSS?",
+		answer: "Não se preocupe. Muitos pedidos são negados inicialmente, mas podem ser revertidos. Analisamos o motivo da negativa e entramos com recurso administrativo ou ação judicial para garantir seu direito."
+	}
+];
+
+const { faqs = defaultFaqs } = Astro.props;
+---
+
+<section id="faq" class="faq section-padding" aria-labelledby="faq-title">
+	<div class="container">
+		<header class="section-header">
+			<h2 id="faq-title" class="section-title">Perguntas Frequentes</h2>
+			<p class="section-subtitle">Tire suas dúvidas sobre direito previdenciário</p>
+		</header>
+		<div class="faq-list">
+			{faqs.map((faq) => (
+				<details class="faq-item">
+					<summary class="faq-question">
+						<span class="question-text">{faq.question}</span>
+						<span class="faq-icon" aria-hidden="true">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+								<polyline points="6 9 12 15 18 9"></polyline>
+							</svg>
+						</span>
+					</summary>
+					<div class="faq-answer">
+						<p>{faq.answer}</p>
+					</div>
+				</details>
+			))}
+		</div>
+	</div>
+</section>
+
+<style>
+	.faq { background: var(--color-bg); }
+
+	.faq-list {
+		max-width: 900px; margin: 0 auto;
+		display: flex; flex-direction: column; gap: clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
+	}
+
+	.faq-item {
+		background: var(--color-bg-alt); border-radius: var(--radius-lg);
+		overflow: hidden; border: 1px solid rgba(0, 0, 0, 0.05);
+		transition: all 0.3s ease; box-shadow: var(--shadow);
+	}
+	.faq-item:hover { box-shadow: var(--shadow-lg); border-color: rgba(0, 0, 0, 0.1); }
+	.faq-item[open] { background: white; border-color: var(--color-secondary); }
+
+	.faq-question {
+		list-style: none; padding: clamp(1.25rem, 1rem + 0.75vw, 2rem); cursor: pointer;
+		display: flex; justify-content: space-between; align-items: center;
+		font-weight: 600; color: var(--color-primary);
+		font-size: clamp(1.0625rem, 1rem + 0.25vw, 1.25rem); transition: background-color 0.2s ease;
+	}
+	.faq-question::-webkit-details-marker { display: none; }
+	.faq-question:hover { background-color: rgba(0, 0, 0, 0.02); }
+	.faq-item[open] .faq-question { background-color: rgba(201, 162, 39, 0.05); }
+
+	.question-text { font-family: var(--font-heading); text-align: left; padding-right: 1rem; }
+
+	.faq-icon {
+		display: flex; align-items: center; justify-content: center;
+		width: 28px; height: 28px; flex-shrink: 0; background: var(--color-bg);
+		border-radius: 50%; border: 1px solid rgba(0,0,0,0.1);
+		transition: transform 0.3s ease, background-color 0.3s ease;
+	}
+	.faq-item[open] .faq-icon {
+		transform: rotate(180deg); background: var(--color-secondary);
+		color: white; border-color: var(--color-secondary);
+	}
+
+	.faq-answer { padding: 0 clamp(1.5rem, 1.25rem + 0.75vw, 2rem) clamp(1.5rem, 1.25rem + 0.75vw, 2rem); }
+	.faq-answer p {
+		color: var(--color-text-light); line-height: 1.8;
+		font-size: clamp(1rem, 0.95rem + 0.1vw, 1.0625rem);
+	}
+</style>
+

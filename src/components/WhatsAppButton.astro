@@ -1,0 +1,55 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+
+interface Props {
+	whatsappLink: string;
+}
+
+const { whatsappLink } = Astro.props;
+---
+
+<a
+	href={whatsappLink}
+	target="_blank"
+	rel="noopener noreferrer"
+	class="whatsapp-float"
+	aria-label="Fale conosco pelo WhatsApp (abre em nova janela)"
+>
+	<WhatsAppIcon className="whatsapp-icon" />
+	<span class="whatsapp-tooltip">Fale Conosco</span>
+</a>
+
+
+<style>
+	.whatsapp-float {
+		position: fixed; bottom: clamp(1.5rem, 1rem + 1vw, 2rem); right: clamp(1.5rem, 1rem + 1vw, 2rem);
+		width: clamp(60px, 45px + 2vw, 68px); height: clamp(60px, 46px + 2vw, 68px);
+		background: #25d366; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+		box-shadow: 0 4px 20px rgba(37, 211, 102, 0.5); z-index: 999;
+		transition: all 0.3s ease; text-decoration: none;
+	}
+	.whatsapp-float:hover, .whatsapp-float:focus {
+		transform: scale(1.1); box-shadow: 0 6px 28px rgba(37, 211, 102, 0.6);
+	}
+	.whatsapp-float:focus { outline: 3px solid #fff; outline-offset: 3px; }
+
+	.whatsapp-icon {
+		width: clamp(38px, 30px + 1.5vw, 42px); height: clamp(38px, 30px + 1.5vw, 42px); fill: white;
+	}
+
+	.whatsapp-tooltip {
+		position: absolute; right: clamp(70px, 60px + 2vw, 80px);
+		background: #333; color: white; padding: 0.625rem 1rem;
+		border-radius: 8px; font-size: 0.9375rem; font-weight: 500;
+		white-space: nowrap; opacity: 0; visibility: hidden;
+		transition: all 0.3s ease; pointer-events: none;
+	}
+	.whatsapp-tooltip::after {
+		content: ''; position: absolute; right: -6px; top: 50%; transform: translateY(-50%);
+		border-width: 6px; border-style: solid; border-color: transparent transparent transparent #333;
+	}
+	.whatsapp-float:hover .whatsapp-tooltip, .whatsapp-float:focus .whatsapp-tooltip {
+		opacity: 1; visibility: visible;
+	}
+</style>
+

@@ -1,0 +1,102 @@
+---
+import BriefcaseIcon from './icons/BriefcaseIcon.astro';
+import BanknoteIcon from './icons/BanknoteIcon.astro';
+import FileTextIcon from './icons/FileTextIcon.astro';
+import ShieldIcon from './icons/ShieldIcon.astro';
+
+interface Service {
+	Icon: any;
+	title: string;
+	description: string;
+}
+
+interface Props {
+	services?: Service[];
+}
+
+const defaultServices: Service[] = [
+	{
+		Icon: BriefcaseIcon,
+		title: "Aposentadoria",
+		description: "Por idade e tempo de contribuição. Análise completa do seu caso para garantir o melhor benefício."
+	},
+	{
+		Icon: BanknoteIcon,
+		title: "BPC/LOAS",
+		description: "Benefício assistencial para idosos (65+). Sem necessidade de contribuição ao INSS."
+	},
+	{
+		Icon: FileTextIcon,
+		title: "Revisão de Benefícios",
+		description: "Análise detalhada da sua aposentadoria para verificar se você tem direito a valores maiores."
+	},
+	{
+		Icon: ShieldIcon,
+		title: "Pensão por Morte",
+		description: "Benefício para dependentes de segurado falecido. Orientação completa para sua família."
+	},
+];
+
+const { services = defaultServices } = Astro.props;
+---
+
+<section id="servicos" class="services section-padding" aria-labelledby="services-title">
+	<div class="container">
+		<header class="section-header">
+			<h2 id="services-title" class="section-title">Como Posso Ajudar</h2>
+			<p class="section-subtitle">Serviços especializados para garantir seus direitos previdenciários com todo o suporte que você precisa</p>
+		</header>
+		<ul class="services-grid" role="list">
+			{services.map((service) => {
+				const Icon = service.Icon;
+				return (
+				<li>
+					<article class="service-card">
+						<span class="service-icon" aria-hidden="true">
+                            <Icon />
+                        </span>
+						<h3>{service.title}</h3>
+						<p>{service.description}</p>
+					</article>
+				</li>
+			)})}
+		</ul>
+	</div>
+</section>
+
+<style>
+	.services { background: var(--color-bg); }
+
+	.services-grid {
+		display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+		gap: clamp(1.25rem, 1rem + 1vw, 2rem); list-style: none;
+	}
+
+	.service-card {
+		background: var(--color-bg-alt); text-align: center; height: 100%;
+		padding: clamp(2rem, 1.5rem + 1vw, 2.5rem); border-radius: var(--radius-lg);
+		border: 1px solid rgba(0, 0, 0, 0.05); box-shadow: var(--shadow);
+		transition: all 0.3s ease;
+	}
+	.service-card:hover {
+		transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--color-secondary);
+	}
+
+	.service-icon {
+		display: block; margin: 0 auto clamp(1rem, 0.8rem + 0.5vw, 1.25rem);
+		width: clamp(3.25rem, 3rem + 0.5vw, 3.5rem); height: clamp(3.25rem, 3rem + 0.5vw, 3.5rem);
+		color: var(--color-primary); transition: transform 0.3s ease;
+	}
+	.service-card:hover .service-icon { transform: scale(1.1); }
+
+	.service-card h3 {
+		color: var(--color-primary); font-weight: 700;
+		margin-bottom: clamp(0.75rem, 0.6rem + 0.2vw, 1rem);
+		font-size: clamp(1.25rem, 1.1rem + 0.4vw, 1.5rem);
+	}
+
+	.service-card p {
+		color: var(--color-text-light); line-height: 1.7;
+		font-size: clamp(1rem, 0.95rem + 0.15vw, 1.125rem);
+	}
+</style>

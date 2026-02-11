@@ -1,0 +1,113 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+
+interface Props {
+	whatsappLink: string;
+}
+
+const { whatsappLink } = Astro.props;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+	<div class="container hero-content">
+		<div class="hero-text">
+			<h1 id="hero-title">Planejamento Previdenciário: Proteja seu Direito e Prepare sua <span class="highlight">Aposentadoria</span> com Segurança</h1>
+			<p class="hero-description">
+				Analise seus requisitos de idade e tempo de serviço com quem entende as regras de transição
+			</p>
+			<div class="hero-buttons" role="group" aria-label="Opções de contato">
+				<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large" aria-label="Fale comigo pelo WhatsApp (abre em nova janela)">
+					Quero Analisar Meu Caso
+					<WhatsAppIcon className="whatsapp-icon-small" />
+				</a>
+			</div>
+			<p class="cta-subtext">Consulta inicial gratuita • Resposta em até 24h</p>
+			<ul class="trust-badges" aria-label="Conquistas profissionais">
+				<li class="trust-item">
+					<strong class="trust-number">+500</strong>
+					<span class="trust-label">Clientes Atendidos</span>
+				</li>
+				<li class="trust-item">
+					<strong class="trust-number">20+</strong>
+					<span class="trust-label">Anos de Experiência</span>
+				</li>
+				<li class="trust-item">
+					<strong class="trust-number">98%</strong>
+					<span class="trust-label">Satisfação</span>
+				</li>
+			</ul>
+		</div>
+	</div>
+</section>
+
+<style>
+	/* --- Layout & Base --- */
+	.hero {
+		background: linear-gradient(135deg, var(--color-primary) 0%, #2c5282 50%, var(--color-primary-dark) 100%);
+		padding: clamp(2rem, 1rem + 5vw, 5rem) 0; color: white;
+	}
+
+	.hero-content {
+		display: flex; flex-direction: column; align-items: center; text-align: center;
+		gap: clamp(2rem, 1.5rem + 1.5vw, 2.5rem); max-width: 900px; margin: 0 auto;
+	}
+
+	.hero h1 {
+		font-size: clamp(2rem, 1.5rem + 2.5vw, 3rem); line-height: 1.2; color: white;
+		margin-bottom: clamp(1.25rem, 1rem + 1vw, 1.75rem);
+		font-weight: 700; text-transform: uppercase;
+	}
+
+	.highlight { color: #90cdf4; }
+
+	.hero-description {
+		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+		color: rgba(255, 255, 255, 0.95); line-height: 1.8;
+		margin-bottom: clamp(2rem, 1.5rem + 1.25vw, 2.5rem); max-width: 600px;
+	}
+	@media (min-width: 1024px) { .hero-description { max-width: none; } }
+
+	/* --- Buttons --- */
+	.hero-buttons {
+		display: flex; flex-wrap: wrap; justify-content: center;
+		gap: 1rem; margin-bottom: 1rem; width: 100%;
+	}
+
+	.hero-buttons .btn-large {
+		padding: clamp(1.125rem, 1rem + 0.5vw, 1.375rem) clamp(1.75rem, 1.5rem + 1vw, 2.25rem);
+		font-size: clamp(1.125rem, 1rem + 0.4vw, 1.25rem); font-weight: 700;
+		border-radius: 12px; box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4);
+		flex: 0 1 auto; min-width: 250px;
+	}
+	@media (min-width: 640px) { .hero-buttons .btn-large { width: auto; min-width: auto; } }
+
+	.hero-buttons .btn-large:hover, .hero-buttons .btn-large:focus {
+		transform: translateY(-3px); box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+	}
+
+	.cta-subtext {
+		font-size: clamp(1rem, 0.95rem + 0.15vw, 1.0625rem);
+		margin-bottom: clamp(0rem, -0.5rem + 2vw, 2.5rem);
+	}
+
+	/* --- Badges --- */
+	.trust-badges {
+		display: flex; flex-wrap: wrap; justify-content: center;
+		gap: clamp(1.25rem, 1rem + 2vw, 2.5rem); list-style: none;
+		background: rgba(255, 255, 255, 0.1); border-radius: var(--radius-lg);
+		padding: clamp(1.5rem, 1.25rem + 0.6vw, 1.75rem) clamp(1.5rem, 1rem + 2vw, 2rem);
+		width: fit-content; max-width: 100%;
+	}
+
+	.trust-item { text-align: center; flex: 1 1 120px; }
+
+	.trust-number {
+		display: block; font-size: clamp(1.75rem, 1.5rem + 1.25vw, 2.25rem);
+		font-weight: 700; color: #90cdf4; margin-bottom: 0.25rem;
+	}
+
+	.trust-label {
+		font-size: clamp(0.9375rem, 0.9rem + 0.2vw, 1.0625rem);
+		color: rgba(255, 255, 255, 0.9);
+	}
+</style>

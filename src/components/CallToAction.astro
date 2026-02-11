@@ -1,0 +1,47 @@
+---
+import WhatsAppIcon from './icons/WhatsAppIcon.astro';
+
+interface Props {
+	whatsappLink: string;
+}
+
+const { whatsappLink } = Astro.props;
+---
+
+<section id="contato" class="cta section-padding" aria-labelledby="cta-title">
+	<div class="container">
+		<h2 id="cta-title">Agende Sua Consulta Gratuita</h2>
+		<p class="cta-description">Tire suas dúvidas sem compromisso. Estou aqui para ajudar você a conquistar seus direitos previdenciários com todo o cuidado que você merece.</p>
+		<div class="cta-buttons">
+			<a href={whatsappLink} target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-large" aria-label="Agendar consulta pelo WhatsApp (abre em nova janela)">
+				Falar com Especialista
+				<WhatsAppIcon className="whatsapp-icon-small" />
+			</a>
+		</div>
+	</div>
+</section>
+
+<style>
+	.cta {
+		background: linear-gradient(135deg, var(--color-primary) 0%, #2c5282 50%, var(--color-primary-dark) 100%);
+		text-align: center; color: white;
+	}
+
+	.cta h2 {
+		font-size: clamp(1.75rem, 1.5rem + 1.5vw, 2.5rem); line-height: 1.35;
+		margin-bottom: clamp(1rem, 0.8rem + 0.5vw, 1.25rem); font-weight: 700;
+	}
+
+	.cta-description {
+		font-size: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem); opacity: 0.95; line-height: 1.8;
+		margin-bottom: clamp(2rem, 1.5rem + 1vw, 2.5rem); max-width: 700px; margin-inline: auto;
+	}
+
+	.cta-buttons { margin-bottom: clamp(2rem, 1.5rem + 1vw, 2.5rem); }
+	.cta-buttons .btn-large {
+		box-shadow: 0 4px 14px rgba(37, 211, 102, 0.4); border-radius: 12px;
+	}
+	.cta-buttons .btn-large:hover, .cta-buttons .btn-large:focus {
+		box-shadow: 0 6px 20px rgba(37, 211, 102, 0.5);
+	}
+</style>

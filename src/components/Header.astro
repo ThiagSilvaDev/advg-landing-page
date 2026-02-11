@@ -1,0 +1,133 @@
+---
+import { Image } from 'astro:assets';
+import logoIcon from '../assets/logosemfundo.webp';
+
+interface Props {
+	logoText?: string;
+}
+
+const { logoText = "Dra Anahy Ibanhês" } = Astro.props;
+---
+
+<header class="header" role="banner">
+	<div class="container header-container">
+		<a href="/" class="logo" aria-label={`Página inicial - ${logoText}`}>
+			<Image
+				src={logoIcon}
+				alt={`Logo ${logoText}`}
+				width={40}
+				height={40}
+				class="logo-icon"
+				loading="eager"
+			/>
+			<span class="logo-text">{logoText}</span>
+		</a>
+
+		<button class="mobile-menu-btn" aria-label="Abrir menu de navegação" aria-expanded="false" aria-controls="main-nav">
+			<span class="hamburger"></span>
+		</button>
+
+		<nav id="main-nav" class="nav" role="navigation" aria-label="Menu principal">
+			<a href="#servicos">Serviços</a>
+			<a href="#sobre-mim">Sobre</a>
+			<a href="#faq">Dúvidas</a>
+			<a href="#contato">Contato</a>
+		</nav>
+	</div>
+</header>
+
+<script>
+	const mobileBtn = document.querySelector('.mobile-menu-btn');
+	const nav = document.querySelector('.nav');
+	const header = document.querySelector('.header');
+
+	if (mobileBtn && nav) {
+		mobileBtn.addEventListener('click', () => {
+			const isExpanded = mobileBtn.getAttribute('aria-expanded') === 'true';
+			mobileBtn.setAttribute('aria-expanded', (!isExpanded).toString());
+			mobileBtn.setAttribute('aria-label', isExpanded ? 'Abrir menu de navegação' : 'Fechar menu de navegação');
+			nav.classList.toggle('is-open');
+			mobileBtn.classList.toggle('is-active');
+		});
+
+		// Close menu when clicking a link
+		const navLinks = nav.querySelectorAll('a');
+		navLinks.forEach(link => {
+			link.addEventListener('click', () => {
+				nav.classList.remove('is-open');
+				mobileBtn.classList.remove('is-active');
+				mobileBtn.setAttribute('aria-expanded', 'false');
+				mobileBtn.setAttribute('aria-label', 'Abrir menu de navegação');
+			});
+		});
+	}
+</script>
+
+<style>
+	/* --- Layout & Identity --- */
+	.header {
+		background: #000000; position: sticky; top: 0; z-index: 100;
+		padding: clamp(1rem, 0.8rem + 0.5vw, 1.25rem) 0; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+	}
+	.header-container, .logo { display: flex; align-items: center; }
+	.header-container { justify-content: space-between; }
+
+	.logo { gap: 0.5rem; text-decoration: none; }
+	.logo:focus { outline: 3px solid var(--color-secondary); outline-offset: 4px; border-radius: var(--radius); }
+
+	.logo-icon {
+		width: clamp(40px, 35px + 1vw, 50px); height: clamp(40px, 35px + 1vw, 50px); object-fit: contain;
+	}
+	.logo-text {
+		font-size: clamp(1.125rem, 1rem + 0.3vw, 1.375rem); font-weight: 700;
+		color: white; font-family: var(--font-heading), serif;
+	}
+
+	/* --- Navigation & Mobile Menu --- */
+	.mobile-menu-btn {
+		display: flex; flex-direction: column; justify-content: center;
+		width: 48px; height: 48px; background: transparent; border: none;
+		cursor: pointer; padding: 0; z-index: 110;
+	}
+	.hamburger, .hamburger::before, .hamburger::after {
+		display: block; width: 24px; height: 2px; background: white;
+		transition: all 0.3s ease-in-out; position: absolute;
+	}
+	.hamburger { margin: 0 auto; position: relative; }
+	.hamburger::before { content: ''; top: -8px; left: 0; }
+	.hamburger::after { content: ''; top: 8px; left: 0; }
+
+	.mobile-menu-btn.is-active .hamburger { background: transparent; }
+	.mobile-menu-btn.is-active .hamburger::before { transform: rotate(45deg); top: 0; }
+	.mobile-menu-btn.is-active .hamburger::after { transform: rotate(-45deg); top: 0; }
+
+	/* Mobile Nav */
+	.nav {
+		position: fixed; top: 0; right: -100%; width: 80%; max-width: 300px; height: 100vh;
+		background: #0a0a0a; padding: 6rem 2rem 2rem;
+		display: flex; flex-direction: column; gap: 1.5rem;
+		transition: right 0.3s ease-in-out; box-shadow: -5px 0 15px rgba(0,0,0,0.5); z-index: 100;
+	}
+	.nav.is-open { right: 0; }
+	.nav a {
+		color: white; font-size: 1.25rem; text-decoration: none;
+		padding: 0.5rem 0; border-bottom: 1px solid rgba(255,255,255,0.1);
+	}
+
+	/* --- Desktop --- */
+	@media (min-width: 640px) {
+		.mobile-menu-btn { display: none; }
+		.nav {
+			position: static; width: auto; height: auto; background: transparent;
+			padding: 0; flex-direction: row; box-shadow: none;
+			gap: clamp(1.5rem, 1rem + 1.5vw, 2.5rem); display: flex;
+		}
+		.nav a {
+			border-bottom: none; font-size: clamp(1.0625rem, 1rem + 0.1vw, 1.125rem);
+			color: rgba(255, 255, 255, 0.85); transition: color 0.3s;
+			padding: 0.5rem 0; border-radius: var(--radius);
+		}
+		.nav a:hover, .nav a:focus { color: var(--color-secondary); }
+		.nav a:focus-visible { outline: 2px solid var(--color-secondary); outline-offset: 4px; }
+	}
+</style>
